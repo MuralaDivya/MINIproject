@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ciq-bg: #302019;
+    --ciq-sidebar: #261912;
+    --ciq-surface: #432A20;
+    --ciq-surface-secondary: #593522;
+    --ciq-surface-elevated: #65402B;
+    --ciq-surface-subtle: #3B241B;
+    --ciq-surface-muted: #261912;
+    --ciq-border: #684632;
+    --ciq-border-strong: #875C42;
+    --ciq-text: #FFF0E5;
+    --ciq-text-secondary: #D8C2B2;
+    --ciq-text-muted: #B99D89;
+    --ciq-primary: #F47732;
+    --ciq-primary-hover: #E65D25;
+    --ciq-soft-orange: #FFAB70;
+    --ciq-highlight-bg: #754126;
+    --ciq-success: #4FD19B;
+    --ciq-warning: #FFB35C;
+    --ciq-error: #FF847C;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--ciq-bg);
+    color: var(--ciq-text);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--ciq-primary);
+    outline-offset: 2px;
+  }
+}
+
+.ciq-surface,
+.ciq-card {
+  background-color: var(--ciq-surface);
+  border: 1px solid var(--ciq-border);
+  border-radius: 10px;
+}
+
+.ciq-surface-secondary {
+  background-color: var(--ciq-surface-secondary);
+  border: 1px solid var(--ciq-border);
+  border-radius: 10px;
+}
+
+.ciq-surface-elevated {
+  background-color: var(--ciq-surface-elevated);
+  border: 1px solid var(--ciq-border-strong);
+  border-radius: 10px;
+}
+
+.ciq-btn-primary {
+  background-color: var(--ciq-primary);
+  color: #20120B;
+  font-weight: 600;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease, transform 150ms ease;
+}
+.ciq-btn-primary:hover:not(:disabled) {
+  background-color: var(--ciq-primary-hover);
+  color: #FFF0E5;
+}
+
+.ciq-btn-secondary {
+  background-color: var(--ciq-surface-secondary);
+  color: var(--ciq-text);
+  border: 1px solid var(--ciq-border);
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease;
+}
+.ciq-btn-secondary:hover:not(:disabled) {
+  background-color: var(--ciq-surface-elevated);
+  border-color: var(--ciq-primary);
+}
+
+.ciq-btn-teal {
+  background-color: var(--ciq-highlight-bg);
+  color: var(--ciq-text);
+  border: 1px solid var(--ciq-primary);
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ciq-btn-teal:hover:not(:disabled) {
+  background-color: var(--ciq-primary-hover);
+  color: #FFF0E5;
+}
+
+.ciq-btn-ink,
+.ciq-btn-navy {
+  background-color: #261912;
+  color: var(--ciq-text);
+  border: 1px solid var(--ciq-border);
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease;
+}
+.ciq-btn-ink:hover:not(:disabled),
+.ciq-btn-navy:hover:not(:disabled) {
+  background-color: var(--ciq-surface-secondary);
+  border-color: var(--ciq-border-strong);
+}
+
+.ciq-input {
+  background-color: #261912;
+  border: 1px solid var(--ciq-border);
+  border-radius: 8px;
+  color: var(--ciq-text);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.ciq-input::placeholder {
+  color: var(--ciq-text-muted);
+}
+.ciq-input:focus {
+  outline: none;
+  border-color: var(--ciq-primary);
+  box-shadow: 0 0 0 3px rgba(244, 119, 50, 0.22);
+}
+
+.ciq-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ciq-sidebar);
+}
+::-webkit-scrollbar-thumb {
+  background: #684632;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F47732;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
